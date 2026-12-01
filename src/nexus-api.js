@@ -36,13 +36,21 @@ export function makeNexus(sb) {
     // Reply moderation: the star owner's token also works. Try author token first, then star owner token.
     setReplyStatus: (replyId, starId, status) => rpc("set_reply_status", { p_id: replyId, p_token: tok.get("reply", replyId) || tok.get("star", starId), p_status: status }),
 
-    // Public reads go straight to RLS-protected tables (only public columns exist there).
+    // Public reads are protected by RLS; private payloads are never selected here.
+    galaxies: () => sb.from("galaxies").select("id,slug,name_ar,name_en,description_ar,description_en,symbol,tint_color,kind,capacity").eq("is_active", true).order("created_at"),
+    toggleGlow: (starId) => rpc("toggle_star_glow", { p_star_id: starId }),
+    addMoon: (replyId, nickname, content) => rpc("add_moon", { p_reply_id: replyId, p_nickname: nickname, p_content: content }),
+    freezeDiscussion: (starId, frozen) => rpc("set_discussion_frozen", { p_star_id: starId, p_frozen: frozen }),
     galaxy: async (starId) => {
-      const [s, r, p] = await Promise.all([
+      const [s, r, p, m, d] = await Promise.all([
         sb.from("stars").select("*").eq("id", starId).maybeSingle(),
         sb.from("replies").select("*").eq("star_id", starId).order("created_at"),
-        sb.from("planets").select("id,name,nickname,seed,created_at").eq("star_id", starId)]);
-      return { star: s.data, replies: r.data || [], planets: p.data || [] };
+        sb.from("planets").select("id,name,nickname,seed,created_at").eq("star_id", starId),
+        sb.from("star_metadata").select("star_id,galaxy_id,spectral_type,glow_count,galaxies(id,slug,name_ar,name_en,name_en,description_ar,description_en,symbol,tint_color,kind)").eq("star_id", starId).maybeSingle(),
+        sb.from("star_discussions").select("is_frozen").eq("star_id", starId).maybeSingle()
+      ]);
+      for (const result of [s,r,p,m,d]) if (result.error) throw result.error;
+      return { star: s.data, replies: r.data || [], planets: p.data || [], metadata: m.data, discussion: d.data || { is_frozen: false } };
     },
     // Realtime for PUBLIC tables only. Dedupe by id on the client (events can repeat after reconnect).
     subscribe(onEvent) {
