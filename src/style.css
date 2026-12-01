@@ -141,3 +141,14 @@ body{padding-bottom:70px}
 .detail-actions .quiet[data-action="bookmark-toggle"]{border:1px solid var(--line);border-radius:9px;padding:11px 14px}
 @media(max-width:640px){.cosmic-dock{bottom:8px;gap:2px;padding:5px;border-radius:13px;width:calc(100vw - 16px);justify-content:space-around}.cosmic-dock button{min-width:0;min-height:38px;padding:0 7px;font-size:9px;gap:4px}.cosmic-dock i{font-size:14px}.cosmic-dock button[aria-label]{min-width:31px;font-size:17px}body{padding-bottom:62px}}
 @media(max-width:390px){.cosmic-dock button span{display:none}.cosmic-dock button{min-width:36px}.cosmic-dock i{font-size:17px}}
+
+/* Account and contribution surfaces */
+.contributions-page>h1{font:600 clamp(34px,5vw,54px) "Space Grotesk","Noto Sans Arabic";margin:10px 0 28px;color:#eef0ff}
+.contribution-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:26px 0 42px}
+.contribution-stats>div{display:grid;gap:7px;padding:19px;border:1px solid var(--line);border-radius:13px;background:linear-gradient(145deg,#19213caa,#0c1324aa)}
+.contribution-stats strong{font:600 28px "Space Grotesk";color:#f1f2ff}
+.contribution-stats span{font-size:11px;color:#8996b7}
+.contributions-page .saved-list{max-width:760px}
+.top nav{gap:13px}
+@media(max-width:760px){.top nav{gap:7px;overflow-x:auto;max-width:72vw;scrollbar-width:none}.top nav::-webkit-scrollbar{display:none}.top .navlink{white-space:nowrap;font-size:10px;padding:7px 2px}.top .lang{white-space:nowrap;padding:7px 10px;font-size:10px}}
+@media(max-width:520px){.contribution-stats{gap:7px}.contribution-stats>div{padding:12px 10px}.contribution-stats strong{font-size:22px}.contribution-stats span{font-size:9px}}
