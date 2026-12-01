@@ -46,7 +46,7 @@ export function makeNexus(sb) {
         sb.from("stars").select("*").eq("id", starId).maybeSingle(),
         sb.from("replies").select("*").eq("star_id", starId).order("created_at"),
         sb.from("planets").select("id,name,nickname,seed,created_at").eq("star_id", starId),
-        sb.from("star_metadata").select("star_id,galaxy_id,spectral_type,glow_count,galaxies(id,slug,name_ar,name_en,name_en,description_ar,description_en,symbol,tint_color,kind)").eq("star_id", starId).maybeSingle(),
+        sb.from("star_metadata").select("star_id,galaxy_id,spectral_type,glow_count,galaxies(id,slug,name_ar,name_en,description_ar,description_en,symbol,tint_color,kind)").eq("star_id", starId).maybeSingle(),
         sb.from("star_discussions").select("is_frozen").eq("star_id", starId).maybeSingle()
       ]);
       for (const result of [s,r,p,m,d]) if (result.error) throw result.error;
