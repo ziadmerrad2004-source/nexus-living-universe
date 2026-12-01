@@ -10,7 +10,7 @@ const seeded = (seed) => () => {
   seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
   return seed / 4294967296;
 };
-const spectral = ["#8ecbff", "#f2d5a0", "#d5a8ff", "#e9efff", "#f0a6c7"];
+const spectral = { blue:"#8ecbff", blue_white:"#c9e6ff", white:"#e9efff", yellow:"#f2d5a0", gold:"#ffd477", orange:"#f3a66f", red:"#ef7777", pink:"#f0a6c7", violet:"#c7a0ff" };
 
 function spiralGalaxy(scene, position, scale, tint, seed, arms = 4, count = 1800) {
   const rand = seeded(seed);
@@ -135,7 +135,7 @@ export function mountUniverse(canvas, stars, onSelect) {
     const radius = 2.2 + Math.sqrt(index + 1) * .43;
     const group = new THREE.Group();
     group.position.set(Math.cos(angle) * radius, (rand() - .5) * 1.2, Math.sin(angle) * radius);
-    const color = new THREE.Color(palette[hash(star.id) % palette.length]);
+    const color = new THREE.Color(palette[star.metadata?.spectral_type] || palette.white);
     const body = new THREE.Mesh(
       new THREE.SphereGeometry(.105 + rand() * .075, 16, 16),
       new THREE.MeshStandardMaterial({ color, emissive: color, emissiveIntensity: 2.1, roughness: .35, metalness: .08 })
