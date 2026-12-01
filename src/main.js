@@ -1,6 +1,5 @@
 import { createClient } from "@supabase/supabase-js";
 import { makeNexus } from "./nexus-api.js";
-import { mountUniverse } from "./universe-3d.js";
 import "./style.css";
 
 const $ = (s, root=document) => root.querySelector(s);
@@ -102,10 +101,14 @@ const BOOKMARKS_KEY="nexus:bookmarks:v1";
 function readBookmarks(){try{return JSON.parse(localStorage.getItem(BOOKMARKS_KEY)||"[]").filter(x=>typeof x==="string");}catch{return [];}}
 function isBookmarked(id){return readBookmarks().includes(id);}
 function toggleBookmark(id){const current=readBookmarks();const next=current.includes(id)?current.filter(x=>x!==id):[...current,id];localStorage.setItem(BOOKMARKS_KEY,JSON.stringify(next));return next.includes(id);}
-function mountInteractiveUniverse(){
+async function mountInteractiveUniverse(){
  const canvas=$("#universe");if(!canvas)return;
- try{state.universe3D?.dispose();state.universe3D=mountUniverse(canvas,state.stars,id=>openStar(id));}
- catch(error){console.error("3D universe unavailable; using 2D fallback",error);drawUniverse();}
+ try{
+  const {mountUniverse}=await import("./universe-3d.js");
+  if(!canvas.isConnected)return;
+  state.universe3D?.dispose();
+  state.universe3D=mountUniverse(canvas,state.stars,id=>openStar(id));
+ }catch(error){console.error("3D universe unavailable; using 2D fallback",error);if(canvas.isConnected)drawUniverse();}
 }
 async function openStar(id){await loadGalaxy(id);state.scene="galaxy";renderGalaxy();}
 async function openDeepLink(){
