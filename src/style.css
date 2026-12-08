@@ -89,3 +89,5 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .galaxy-head:after{content:"";position:absolute;width:240px;height:240px;right:-100px;top:-130px;border-radius:50%;background:radial-gradient(circle,rgba(145,155,255,.18),transparent 70%);pointer-events:none}
 @media(max-width:600px){.solar-system-panel{padding:15px 10px}.system-heading{align-items:flex-start;flex-direction:column;gap:7px}#solar-system{height:270px}}
 @media(prefers-reduced-motion:reduce){#solar-system{animation:none}}
+
+.game-entry{text-decoration:none!important;display:inline-flex;align-items:center}
