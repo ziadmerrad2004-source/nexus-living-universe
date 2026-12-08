@@ -1,4 +1,5 @@
 import * as THREE from "three";
+import { enhancePlanet } from "./planet-realism.js";
 import "./game.css";
 
 const root = document.querySelector("#game-root");
@@ -106,7 +107,8 @@ function initThree(){
   const geo=new THREE.SphereGeometry(2,96,96);
   const mat=new THREE.MeshStandardMaterial({map:makeTexture("planet"),roughness:.88,metalness:.02});
   planet=new THREE.Mesh(geo,mat);world.add(planet);
-  clouds=new THREE.Mesh(new THREE.SphereGeometry(2.025,72,72),new THREE.MeshStandardMaterial({map:cloudTexture(),transparent:true,opacity:.42,depthWrite:false}));world.add(clouds);
+  clouds=new THREE.Mesh(new THREE.SphereGeometry(2.025,96,96),new THREE.MeshStandardMaterial({map:cloudTexture(),transparent:true,opacity:.42,depthWrite:false}));world.add(clouds);
+  enhancePlanet(planet,clouds);
   const atmo=new THREE.Mesh(new THREE.SphereGeometry(2.09,72,72),new THREE.ShaderMaterial({vertexShader:`varying vec3 vNormal;varying vec3 vView;void main(){vec4 mv=modelViewMatrix*vec4(position,1.);vNormal=normalize(normalMatrix*normal);vView=normalize(-mv.xyz);gl_Position=projectionMatrix*mv;}`,fragmentShader:`varying vec3 vNormal;varying vec3 vView;void main(){float f=pow(1.-max(dot(normalize(vNormal),normalize(vView)),0.),3.2);gl_FragColor=vec4(.19,.56,.95,f*.68);}`,blending:THREE.AdditiveBlending,side:THREE.BackSide,transparent:true,depthWrite:false}));world.add(atmo);
   const moon=new THREE.Mesh(new THREE.SphereGeometry(.27,32,32),new THREE.MeshStandardMaterial({color:0x9297a4,roughness:1}));moon.position.set(3.3,.1,-.5);world.add(moon);world.userData.moon=moon;
   const ring=new THREE.Mesh(new THREE.TorusGeometry(2.8,.006,8,180),new THREE.MeshBasicMaterial({color:0x9baee0,transparent:true,opacity:.2}));ring.rotation.x=1.27;world.add(ring);
