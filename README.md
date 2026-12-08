@@ -31,3 +31,11 @@ No secret/service_role key belongs in this frontend. The publishable key is inte
 This UI uses the supplied `nexus-api.js` and SQL RPCs. The supplied backend README explicitly says that audio and a dedicated admin panel are not built. This frontend does not invent an admin/service-role surface. Planet private content is fetched on demand; it is not broadcast over Realtime. Lost owner/author tokens cannot be recovered.
 
 Before public launch, verify RLS, the `supabase_realtime` publication, and all RPC execute grants. The schema's listed `GRANT EXECUTE` block may need to include any RPC the client invokes that is not currently granted (for example `revoke_planet_access`), otherwise the browser will correctly receive a permission error.
+
+
+## Planet-first 3D game prototype
+- Open `/game.html` to enter the new Planet Command experience.
+- The game opens directly in Planet View, with a procedural Three.js planet, atmosphere, cloud layer, moon, starfield, and a navigable 3D solar-system view.
+- Includes a local playable prototype for construction, resource accrual, research, safe-zone status, and exploration.
+- Prototype progress is stored in this browser's localStorage. It is not yet connected to a server-authoritative game database or multiplayer simulation. Do not treat local resource values or combat as secure multiplayer state.
+- The original NEXUS universe, stars, replies, private planets, and Supabase API remain on the root route and are not replaced.
